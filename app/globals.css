@@ -1,0 +1,418 @@
+/* AAVORide Custom Design Tokens & Brand System */
+:root {
+  --primary-color: #FF3E1D;
+  --primary-hover: #e02f10;
+  --primary-rgb: 255, 62, 29;
+  
+  --secondary-color: #191D23;
+  --text-dark: #191D23;
+  --text-muted: #4B5768;
+  --bg-light: #F8F9FA;
+  --border-light: rgba(0, 0, 0, 0.08);
+  
+  --font-outfit: 'Inter', sans-serif !important;
+  --font-inter: 'Inter', sans-serif !important;
+  
+  --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03);
+  --shadow-premium-hover: 0 20px 40px -15px rgba(255, 62, 29, 0.15), 0 5px 15px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 12px 24px -10px rgba(255, 62, 29, 0.4);
+}
+
+/* Force Inter Globally Everywhere */
+*, *::before, *::after {
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* Base Styles */
+html, body {
+  font-family: 'Inter', sans-serif !important;
+  color: var(--text-dark);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif !important;
+  color: var(--text-dark);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Premium Buttons */
+.btn-premium {
+  background-color: var(--primary-color);
+  color: #ffffff !important;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: 1px solid var(--primary-color);
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 6px -1px rgba(255, 62, 29, 0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-premium:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-premium-outline {
+  background-color: transparent;
+  color: var(--primary-color) !important;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: 2px solid var(--primary-color);
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-premium-outline:hover {
+  background-color: var(--primary-color);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-premium-dark {
+  background-color: var(--secondary-color);
+  color: #ffffff !important;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: 1px solid var(--secondary-color);
+  transition: var(--transition-smooth);
+}
+
+.btn-premium-dark:hover {
+  background-color: #2b313b;
+  border-color: #2b313b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.2);
+}
+
+/* Glassmorphism & Premium Cards */
+.card-premium {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  box-shadow: var(--shadow-premium);
+  transition: var(--transition-smooth);
+  overflow: hidden;
+  padding: 24px;
+}
+
+.card-premium:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-premium-hover);
+  border-color: rgba(255, 62, 29, 0.15);
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+}
+
+/* Fleet Showcase Specific styles */
+.fleet-card {
+  border-radius: 20px;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: var(--transition-smooth);
+  background: #fff;
+  overflow: hidden;
+}
+
+.fleet-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+}
+
+.fleet-img-container {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(255,62,29,0.04) 0%, rgba(255,255,255,0) 70%);
+  padding: 20px;
+}
+
+.fleet-spec-badge {
+  background-color: #F3F4F6;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Custom Form Styles */
+.form-premium-control {
+  border: 1.5px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: var(--font-inter), sans-serif;
+  transition: var(--transition-smooth);
+}
+
+.form-premium-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(255, 62, 29, 0.12);
+  outline: none;
+}
+
+/* Tab styles for Booking Widget */
+.booking-tabs {
+  border: none;
+  background-color: #F3F4F6;
+  padding: 6px;
+  border-radius: 14px;
+  display: flex;
+  gap: 4px;
+}
+
+.booking-tabs .nav-link {
+  border: none !important;
+  color: var(--text-muted) !important;
+  font-weight: 600;
+  font-family: var(--font-inter), sans-serif;
+  border-radius: 10px;
+  padding: 10px 20px;
+  transition: var(--transition-smooth);
+  flex: 1;
+  text-align: center;
+}
+
+.booking-tabs .nav-link.active {
+  background-color: #ffffff !important;
+  color: var(--primary-color) !important;
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom Scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 12px 24px -10px rgba(255, 62, 29, 0.4); }
+  50% { box-shadow: 0 12px 30px -4px rgba(255, 62, 29, 0.6); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Responsive Overrides & Section Margins */
+section {
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 50px 0;
+  }
+}
+
+/* Navigation Overrides */
+.navbar-premium {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-b: 1px solid rgba(0,0,0,0.05);
+  transition: var(--transition-smooth);
+}
+
+/* Figma Match Heading Property */
+.main-heading-figma {
+  font-family: var(--font-inter), sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 58px !important;
+  line-height: 58px !important;
+  letter-spacing: -1.6px !important;
+  text-align: center !important;
+}
+
+@media (max-width: 768px) {
+  .main-heading-figma {
+    font-size: 32px !important;
+    line-height: 34px !important;
+    letter-spacing: -0.8px !important;
+  }
+}
+
+/* Figma Match Subtitle Property */
+.subtitle-figma {
+  font-family: Inter !important;
+  font-weight: 400 !important;
+  font-size: 16px !important;
+  line-height: 28px !important;
+  letter-spacing: 0px !important;
+  text-align: center !important;
+  color: #6B7280 !important; /* Premium brand text gray */
+}
+
+/* Figma Match Explore Ride Button Property */
+.btn-explore-figma {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  line-height: 24px !important;
+  letter-spacing: 0px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  
+  /* Layout & Premium Visual Styling */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: var(--primary-color) !important;
+  color: #ffffff !important;
+  padding: 16px 48px !important;
+  border-radius: 9999px !important; /* rounded-pill */
+  box-shadow: 0 6px 15px rgba(255, 62, 29, 0.25) !important;
+  transition: var(--transition-smooth) !important;
+  text-decoration: none !important;
+}
+
+.btn-explore-figma:hover {
+  background-color: var(--primary-hover) !important;
+  box-shadow: var(--shadow-glow) !important;
+  transform: translateY(-2px) !important;
+  color: #ffffff !important;
+}
+
+/* Figma Match Rating Value Property */
+.rating-sora-figma {
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 24px !important;
+  line-height: 24px !important;
+  letter-spacing: 0px !important;
+  vertical-align: middle !important;
+}
+
+/* Figma Match Stat Label Property */
+.stat-label-figma {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  letter-spacing: 0.7px !important;
+  text-transform: uppercase !important;
+  vertical-align: middle !important;
+  color: #6B7280 !important; /* Elegant brand text gray */
+}
+
+/* Figma Match Services Heading Property */
+.services-heading-figma {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 48px !important;
+  line-height: 46px !important;
+  letter-spacing: -0.32px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+@media (max-width: 768px) {
+  .services-heading-figma {
+    font-size: 30px !important;
+    line-height: 32px !important;
+    letter-spacing: -0.16px !important;
+  }
+}
+
+/* Figma Match Services Card Property */
+.service-card-figma {
+  width: 100% !important;
+  max-width: 367px !important;
+  height: 530px !important;
+  padding: 24px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(255, 62, 29, 0.24) !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 12px 30px rgba(255, 62, 29, 0.03) !important;
+  opacity: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  transition: var(--transition-smooth) !important;
+  margin: 0 auto !important;
+}
+
+.service-card-figma:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 40px -15px rgba(255, 62, 29, 0.12) !important;
+  border-color: rgba(255, 62, 29, 0.25) !important;
+}
+
+/* Figma Match Services Subtitle Property */
+.services-subtitle-figma {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 18px !important;
+  line-height: 29.25px !important;
+  letter-spacing: 0px !important;
+  text-align: center !important;
+  color: #6B7280 !important; /* Elegant brand text gray */
+}
+
+@media (max-width: 768px) {
+  .services-subtitle-figma {
+    font-size: 15px !important;
+    line-height: 24px !important;
+  }
+}
+
+/* Figma Match Card Description Property */
+.card-desc-figma {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 16px !important;
+  line-height: 28px !important;
+  letter-spacing: 0px !important;
+  vertical-align: middle !important;
+  color: #4B5768 !important; /* Muted brand text color */
+}
+
+
+
+
+
+
+
+
